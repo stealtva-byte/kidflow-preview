@@ -2,7 +2,7 @@ name: Publish KidFlow preview
 on:
   push:
     branches: [main]
-    paths: ['kidflow-preview.zip', 'kidflow-preview.zip.part-*']
+    paths: ['kidflow-preview.zip', 'kidflow-preview.zip.part-*', 'kidflow-play.zip', '.github/workflows/pages.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -29,6 +29,10 @@ jobs:
             unzip -q /tmp/kidflow-preview.zip -d site
           fi
           test -f site/index.html
+          if [ -f kidflow-play.zip ]; then
+            unzip -q kidflow-play.zip -d site/play
+            test -f site/play/index.html
+          fi
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
